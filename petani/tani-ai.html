@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tani AI - Asisten Cerdas Petani JagoTani">
+    <title>JagoTani - Tani AI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/petani.css">
+    <link rel="stylesheet" href="../features/tani-ai/styles/tani-ai.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="icon" type="image/png" href="../assets/img/logo-jagotani.png">
+</head>
+<body class="petani-page tani-ai-page">
+
+    <!-- Header Component -->
+    <div id="header-placeholder"></div>
+
+    <div class="app-layout">
+        <!-- Sidebar Component (Desktop) -->
+        <div id="sidebar-placeholder"></div>
+
+        <main class="main-content">
+            <div class="tani-ai-workspace">
+                
+                <!-- Empty State (Hero & Quick Actions) -->
+                <div id="taniAiEmptyState" class="tani-ai-empty-state">
+                    <div class="tani-ai-hero">
+                        <div class="tani-ai-hero__icon">
+                            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a4 4 0 0 1 4 4v1h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1a5 5 0 0 1-8 0H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1V6a4 4 0 0 1 4-4z"/>
+                                <circle cx="9" cy="10" r="0.8" fill="currentColor" stroke="none"/>
+                                <circle cx="15" cy="10" r="0.8" fill="currentColor" stroke="none"/>
+                                <path d="M9 15s1 1 3 1 3-1 3-1"/>
+                            </svg>
+                        </div>
+                        <h1 class="tani-ai-hero__title">Tani AI</h1>
+                        <p class="tani-ai-hero__subtitle">Asisten pertanian cerdas untuk membantu Anda menemukan solusi, materi edukasi, dan rekomendasi terbaik dari JagoTani.</p>
+                    </div>
+
+                    <div class="tani-ai-quick-actions">
+                        <button class="qa-card" data-prompt="Bagaimana cara membuat pupuk organik?">
+                            <span class="qa-card__icon">🌱</span>
+                            <span class="qa-card__text">Cara membuat pupuk organik</span>
+                        </button>
+                        <button class="qa-card" data-prompt="Tolong berikan tips mengatasi hama wereng.">
+                            <span class="qa-card__icon">🐛</span>
+                            <span class="qa-card__text">Mengatasi hama wereng</span>
+                        </button>
+                        <button class="qa-card" data-prompt="Bagaimana cara membuat sistem irigasi sawah yang baik?">
+                            <span class="qa-card__icon">💧</span>
+                            <span class="qa-card__text">Sistem irigasi sawah</span>
+                        </button>
+                        <button class="qa-card" data-prompt="Apa saja tips budidaya cabai agar panen maksimal?">
+                            <span class="qa-card__icon">🌶️</span>
+                            <span class="qa-card__text">Tips budidaya cabai</span>
+                        </button>
+                        <button class="qa-card" data-prompt="Bagaimana cara meracik pestisida nabati alami?">
+                            <span class="qa-card__icon">🌿</span>
+                            <span class="qa-card__text">Pestisida nabati alami</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat History Area -->
+                <div id="chatContainer" class="tani-ai-chat-history" aria-live="polite">
+                    <!-- Messages will be injected here via JS -->
+                </div>
+
+                <!-- Sticky Composer -->
+                <div class="tani-ai-composer-wrapper">
+                    <div class="tani-ai-composer">
+                        <textarea id="chatInput" class="tani-ai-composer__input" placeholder="Tanyakan masalah pertanian Anda..." rows="1" aria-label="Pesan Chat"></textarea>
+                        <button id="chatSendBtn" class="tani-ai-composer__btn" aria-label="Kirim Pesan">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="tani-ai-composer-footer">
+                        Tani AI dapat memberikan rekomendasi materi, namun pastikan untuk selalu berkonsultasi dengan Penyuluh untuk diagnosis yang akurat.
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- BottomNav Component (Mobile) -->
+    <div id="bottomnav-placeholder"></div>
+
+    <!-- Profile Modal Component -->
+    <div id="profile-modal-placeholder"></div>
+
+    <!-- JS - Database & Features Data -->
+    <script src="../database/currentSession.js"></script>
+    <script src="../database/farmerAccounts.js"></script>
+    <script src="../database/penyuluhAccounts.js"></script>
+    <script src="../database/registeredFarmIDs.js"></script>
+    <script src="../database/notificationsPetani.js"></script>
+    <script src="../database/notificationsAdmin.js"></script>
+    <script src="../database/readStatus.js"></script>
+    
+    <!-- Tani AI Scripts -->
+    <script src="../features/tani-ai/data/dummyKnowledge.js"></script>
+    <script src="../features/tani-ai/services/taniAiMatcher.js"></script>
+    <script src="../features/tani-ai/services/taniAiService.js"></script>
+
+    <!-- JS - Core -->
+    <script src="../assets/js/storage-app.js"></script>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    
+    <!-- Tani AI UI Controller -->
+    <script src="../features/tani-ai/components/chatUI.js"></script>
+</body>
+</html>

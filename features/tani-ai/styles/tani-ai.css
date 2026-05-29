@@ -1,0 +1,460 @@
+/* ============================== */
+/* TANI AI WORKSPACE STYLES       */
+/* ============================== */
+
+/* Page Level Adjustments */
+body.tani-ai-page .main-content {
+    padding: 0;
+    max-width: 100%;
+}
+
+.tani-ai-workspace {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 56px); /* 100vh minus header */
+    background: var(--color-white);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .tani-ai-workspace {
+        height: calc(100vh - 56px - 64px); /* minus bottom nav */
+    }
+}
+
+/* ---- Empty State (Hero & Quick Actions) ---- */
+.tani-ai-empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Extra bottom padding to prevent overlap with sticky composer */
+    padding: var(--space-xl) var(--space-xl) 180px; 
+    overflow-y: auto;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.tani-ai-empty-state.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    visibility: hidden;
+}
+
+.tani-ai-hero {
+    text-align: center;
+    max-width: 540px;
+    margin-bottom: var(--space-xl);
+}
+
+.tani-ai-hero__icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--space-md);
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    color: var(--color-white);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(27, 94, 32, 0.15);
+    transform: rotate(-4deg);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tani-ai-hero__icon:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.tani-ai-hero__icon svg {
+    width: 32px;
+    height: 32px;
+    stroke: currentColor;
+    fill: none;
+}
+
+.tani-ai-hero__title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+.tani-ai-hero__subtitle {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.tani-ai-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.qa-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.qa-card:hover {
+    background: var(--color-white);
+    border-color: var(--color-primary-light);
+    box-shadow: 0 6px 16px rgba(27, 94, 32, 0.08);
+    transform: translateY(-1px);
+}
+
+.qa-card__icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.qa-card__text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+}
+
+/* ---- Chat History Area ---- */
+.tani-ai-chat-history {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-xl) var(--space-lg) 180px; /* Safe space for composer */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    scroll-behavior: smooth;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    transition: opacity 0.4s ease;
+}
+
+.tani-ai-chat-history.visible {
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+}
+
+/* Scrollbar hiding for cleaner workspace look */
+.tani-ai-chat-history::-webkit-scrollbar {
+    width: 6px;
+}
+.tani-ai-chat-history::-webkit-scrollbar-track {
+    background: transparent;
+}
+.tani-ai-chat-history::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+/* ---- Chat Bubbles ---- */
+.chat-bubble {
+    display: flex;
+    gap: var(--space-md);
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeInSlideUp 0.4s ease forwards;
+}
+
+@keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-bubble.user {
+    flex-direction: row-reverse;
+}
+
+.chat-bubble__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-circle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.chat-bubble.ai .chat-bubble__avatar {
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    color: var(--color-white);
+}
+
+.chat-bubble.user .chat-bubble__avatar {
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border);
+}
+
+.chat-bubble__avatar svg {
+    width: 18px;
+    height: 18px;
+}
+
+.chat-bubble__content {
+    flex: 1;
+    max-width: 85%;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+}
+
+.chat-bubble.ai .chat-bubble__content {
+    padding-top: 4px; 
+}
+
+.chat-bubble.user .chat-bubble__content {
+    background: var(--color-bg);
+    padding: 12px 18px;
+    border-radius: 18px 4px 18px 18px;
+    color: var(--color-text-primary);
+    max-width: fit-content;
+}
+
+/* ---- Typing Indicator ---- */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 4px;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--color-primary-light);
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+/* ---- Rich Recommendation Cards ---- */
+.ai-recommendation-section {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.ai-recommendation-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-sm);
+}
+
+.suggestion-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-sm);
+}
+
+.suggestion-card {
+    display: flex;
+    gap: var(--space-sm);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 10px;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.suggestion-card:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 4px 16px rgba(27, 94, 32, 0.06);
+}
+
+.suggestion-card__thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--color-bg);
+    flex-shrink: 0;
+}
+
+.suggestion-card__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.suggestion-card__title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.suggestion-card__meta {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.suggestion-card__type {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.suggestion-card__btn {
+    margin-top: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ---- Sticky Composer ---- */
+.tani-ai-composer-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--space-xl) var(--space-lg) var(--space-lg); /* Top padding gives space for gradient */
+    background: linear-gradient(to top, rgba(255,255,255,1) 75%, rgba(255,255,255,0));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none; /* Let clicks pass through gradient */
+}
+
+.tani-ai-composer {
+    pointer-events: auto; /* Re-enable pointer events for the actual box */
+    width: 100%;
+    max-width: 800px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 28px;
+    padding: 8px 12px 8px 24px;
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-sm);
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    transition: all var(--transition-fast);
+}
+
+.tani-ai-composer:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 40px rgba(27, 94, 32, 0.12);
+}
+
+.tani-ai-composer__input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text-primary);
+    resize: none;
+    max-height: 140px;
+    outline: none;
+}
+
+.tani-ai-composer__input::placeholder {
+    color: var(--color-text-placeholder);
+}
+
+.tani-ai-composer__btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+}
+
+.tani-ai-composer__btn:hover:not(:disabled) {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+.tani-ai-composer__btn:disabled {
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+.tani-ai-composer-footer {
+    pointer-events: auto;
+    font-size: 11px;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin-top: 12px;
+    max-width: 600px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .tani-ai-empty-state {
+        padding-top: var(--space-xl);
+    }
+    .tani-ai-hero__title {
+        font-size: 24px;
+    }
+    .tani-ai-hero__subtitle {
+        font-size: 14px;
+    }
+    .tani-ai-quick-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .qa-card__text {
+        white-space: normal;
+    }
+    .chat-bubble {
+        max-width: 100%;
+    }
+    .chat-bubble.user .chat-bubble__content {
+        max-width: 90%;
+    }
+    .suggestion-cards {
+        grid-template-columns: 1fr;
+    }
+    .tani-ai-composer-wrapper {
+        padding: var(--space-lg) var(--space-md) var(--space-md);
+    }
+    .tani-ai-chat-history {
+        padding-bottom: 160px; /* Safe space on mobile */
+    }
+}
